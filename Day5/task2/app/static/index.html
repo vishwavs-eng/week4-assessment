@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Integrated AI Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1>Integrated AI Assistant</h1>
+        <p>Ask about your documents, customers and orders.</p>
+      </div>
+      <span class="session-badge" title="Conversation session">Session: <span id="session-id"></span></span>
+    </header>
+
+    <section class="toolbar" aria-label="Document and email actions">
+      <div class="upload-group">
+        <label class="button button-secondary" for="file-input">Choose file</label>
+        <input id="file-input" type="file" accept=".pdf,.docx" hidden />
+        <span id="file-name" class="file-name">No file chosen (PDF or Word)</span>
+        <button id="upload-button" class="button" type="button" disabled>Upload</button>
+        <span id="upload-status" class="status" role="status"></span>
+      </div>
+
+      <div class="draft-group">
+        <label for="tone-select">Tone</label>
+        <select id="tone-select">
+          <option value="formal" selected>Formal</option>
+          <option value="friendly">Friendly</option>
+        </select>
+        <button id="draft-button" class="button button-secondary" type="button">Draft email</button>
+      </div>
+    </section>
+
+    <div id="error-banner" class="error-banner" role="alert" hidden>
+      <span id="error-message"></span>
+      <button id="error-close" type="button" aria-label="Dismiss error">&times;</button>
+    </div>
+
+    <section id="message-list" class="message-list" aria-live="polite" aria-label="Chat messages">
+      <article class="message assistant">
+        <div class="bubble">
+          <p class="message-text">Hi! Upload a PDF or Word document, then ask me a question. You can also ask about an order or a customer.</p>
+          <div class="chips">
+            <button type="button" class="chip" data-question="How many casual leave days do employees receive?">Casual leave days?</button>
+            <button type="button" class="chip" data-question="Where is order 1042?">Where is order 1042?</button>
+            <button type="button" class="chip" data-question="Which plan is customer 3 on?">Customer 3 plan?</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="draft-panel" class="draft-panel" hidden aria-label="Email draft">
+      <div class="draft-header">
+        <h2>Email draft</h2>
+        <span class="draft-note">Draft only — this is never sent.</span>
+      </div>
+      <label for="draft-subject">Subject</label>
+      <input id="draft-subject" type="text" readonly />
+      <label for="draft-body">Body (you can edit this)</label>
+      <textarea id="draft-body" rows="10"></textarea>
+      <div class="draft-actions">
+        <button id="copy-draft-button" class="button button-secondary" type="button">Copy draft</button>
+        <span id="copy-status" class="status" role="status"></span>
+      </div>
+    </section>
+
+    <form id="chat-form" class="composer">
+      <label class="sr-only" for="message-input">Type your message</label>
+      <input id="message-input" type="text" placeholder="Type your message..." autocomplete="off" />
+      <button id="send-button" class="button" type="submit">Send</button>
+    </form>
+
+    <div id="loading" class="loading" hidden role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="loading-text">Thinking...</span>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

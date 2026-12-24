@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="Integrated AI Assistant architecture diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 16px Arial, sans-serif; fill: #64748b; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 16; }
+      .head { font: 700 20px Arial, sans-serif; fill: #0f172a; }
+      .body { font: 15px Arial, sans-serif; fill: #475569; }
+      .small { font: 13px Arial, sans-serif; fill: #64748b; }
+      .label { font: 600 13px Arial, sans-serif; fill: #334155; }
+      .line { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #94a3b8; stroke-width: 2; fill: none; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="760" fill="#f8fafc"/>
+  <text x="600" y="48" text-anchor="middle" class="title">Integrated AI Assistant — Architecture</text>
+  <text x="600" y="76" text-anchor="middle" class="subtitle">Document RAG + CRM tool + PostgreSQL order tools + draft-only email</text>
+
+  <!-- User / UI -->
+  <rect x="40" y="300" width="210" height="150" class="box"/>
+  <rect x="40" y="300" width="210" height="10" fill="#2563eb"/>
+  <text x="145" y="345" text-anchor="middle" class="head">User</text>
+  <text x="145" y="375" text-anchor="middle" class="body">Chat UI (HTML + JS)</text>
+  <text x="145" y="398" text-anchor="middle" class="small">message list · upload</text>
+  <text x="145" y="420" text-anchor="middle" class="small">sources · draft email</text>
+
+  <!-- FastAPI -->
+  <rect x="360" y="250" width="300" height="250" class="box"/>
+  <rect x="360" y="250" width="300" height="10" fill="#059669"/>
+  <text x="510" y="298" text-anchor="middle" class="head">FastAPI Assistant</text>
+  <text x="510" y="326" text-anchor="middle" class="body">POST /documents · POST /chat</text>
+  <text x="510" y="350" text-anchor="middle" class="body">POST /chat/stream</text>
+  <text x="510" y="374" text-anchor="middle" class="body">POST /draft-email</text>
+  <text x="510" y="406" text-anchor="middle" class="small">session history (last 5 messages)</text>
+  <text x="510" y="428" text-anchor="middle" class="small">Pydantic validation · CORS allowlist</text>
+  <text x="510" y="450" text-anchor="middle" class="small">tool routing + tool_calls panel</text>
+  <text x="510" y="478" text-anchor="middle" class="small">port 8000</text>
+
+  <!-- Vector store -->
+  <rect x="800" y="110" width="330" height="130" class="box"/>
+  <rect x="800" y="110" width="330" height="10" fill="#7c3aed"/>
+  <text x="965" y="152" text-anchor="middle" class="head">Chroma Vector Store</text>
+  <text x="965" y="180" text-anchor="middle" class="body">PDF / Word chunks + embeddings</text>
+  <text x="965" y="204" text-anchor="middle" class="small">metadata: file name + page</text>
+
+  <!-- CRM -->
+  <rect x="800" y="300" width="330" height="130" class="box"/>
+  <rect x="800" y="300" width="330" height="10" fill="#ea580c"/>
+  <text x="965" y="342" text-anchor="middle" class="head">CRM Tool → Mock CRM API</text>
+  <text x="965" y="370" text-anchor="middle" class="body">get_customer_details(customer_id)</text>
+  <text x="965" y="394" text-anchor="middle" class="small">requests + retry + timeout · port 8001</text>
+
+  <!-- PostgreSQL -->
+  <rect x="800" y="490" width="330" height="130" class="box"/>
+  <rect x="800" y="490" width="330" height="10" fill="#0284c7"/>
+  <text x="965" y="532" text-anchor="middle" class="head">Order Tools → PostgreSQL</text>
+  <text x="965" y="560" text-anchor="middle" class="body">get_order_status · get_customer_orders</text>
+  <text x="965" y="584" text-anchor="middle" class="small">parameterised SQL · SELECT-only user</text>
+
+  <!-- LLM -->
+  <rect x="360" y="580" width="300" height="110" class="box"/>
+  <rect x="360" y="580" width="300" height="10" fill="#db2777"/>
+  <text x="510" y="622" text-anchor="middle" class="head">LLM (optional)</text>
+  <text x="510" y="648" text-anchor="middle" class="small">grounded answers · tool choice</text>
+  <text x="510" y="668" text-anchor="middle" class="small">structured email draft · offline fallback</text>
+
+  <!-- Email draft note -->
+  <rect x="40" y="580" width="210" height="110" class="box"/>
+  <rect x="40" y="580" width="210" height="10" fill="#ca8a04"/>
+  <text x="145" y="622" text-anchor="middle" class="head">Email Draft</text>
+  <text x="145" y="648" text-anchor="middle" class="small">subject + body JSON</text>
+  <text x="145" y="668" text-anchor="middle" class="small">draft only — never sent</text>
+
+  <!-- Arrows -->
+  <path d="M 250 375 L 352 375" class="line"/>
+  <text x="301" y="360" text-anchor="middle" class="label">fetch API</text>
+
+  <path d="M 660 300 C 730 260, 730 210, 792 185" class="line"/>
+  <text x="725" y="225" text-anchor="middle" class="label">retrieve chunks</text>
+
+  <path d="M 660 375 L 792 375" class="line"/>
+  <text x="726" y="360" text-anchor="middle" class="label">tool call</text>
+
+  <path d="M 660 450 C 730 490, 730 530, 792 550" class="line"/>
+  <text x="725" y="520" text-anchor="middle" class="label">safe query tools</text>
+
+  <path d="M 510 500 L 510 572" class="dash"/>
+  <text x="585" y="542" text-anchor="middle" class="label">if API key set</text>
+
+  <path d="M 360 635 L 258 635" class="dash"/>
+  <text x="309" y="620" text-anchor="middle" class="label">returns draft</text>
+
+  <text x="600" y="732" text-anchor="middle" class="small">The LLM never writes SQL and never sends email. Unanswerable document questions return “I don’t know”.</text>
+</svg>
