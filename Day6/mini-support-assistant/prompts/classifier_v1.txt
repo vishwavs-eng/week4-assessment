@@ -1,0 +1,2 @@
+Classify the support ticket into one of: Billing, Technical, Account.
+Reply with the category only.

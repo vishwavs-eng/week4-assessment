@@ -1,0 +1,12 @@
+{"ticket": "I was charged twice for my subscription this month and I want a refund.", "category": "Billing"}
+{"ticket": "After resetting my password, I noticed I was charged twice for the same plan.", "category": "Billing"}
+{"ticket": "My invoice shows the wrong amount, even though the app itself is working fine.", "category": "Billing"}
+{"ticket": "I cannot sign in to complain about being charged twice again.", "category": "Billing"}
+{"ticket": "The app crashes every time I open the dashboard.", "category": "Technical"}
+{"ticket": "When I open the billing page, the app crashes immediately.", "category": "Technical"}
+{"ticket": "An error appears on the login page and the page will not load.", "category": "Technical"}
+{"ticket": "Exports are very slow and the report page freezes with an error.", "category": "Technical"}
+{"ticket": "I forgot my password and cannot sign in to my account.", "category": "Account"}
+{"ticket": "I never received my invoice email after I changed the email address on my account.", "category": "Account"}
+{"ticket": "My account is locked after too many login attempts, please unlock it.", "category": "Account"}
+{"ticket": "I need to update the email address on my account, but the billing page keeps showing an error when I save.", "category": "Account"}
